@@ -1,0 +1,37 @@
+﻿field,definition,recommended_aggregation
+student_count,One row represents one student; sum for student totals.,Sum
+status,"Observed end-of-course outcome: Dropout, Enrolled, or Graduate.",Dimension
+dropout_flag,"1 when status is Dropout, otherwise 0; average for dropout rate.",Average
+enrolled_flag,"1 when status is Enrolled, otherwise 0; average for enrolled share.",Average
+graduate_flag,"1 when status is Graduate, otherwise 0; average for graduate share.",Average
+attendance_schedule,"Attendance schedule (0=Evening, 1=Daytime).",Dimension
+displaced_status,Displaced status (Yes/No).,Dimension
+special_education_status,Educational special-needs flag (Yes/No).,Dimension
+debtor_status,Debtor flag (Yes/No).,Dimension
+tuition_status,Whether tuition fees are up to date (Yes/No).,Dimension
+gender,"Gender label (dataset code 0=Female, 1=Male).",Dimension
+scholarship_status,Scholarship-holder flag (Yes/No).,Dimension
+international_status,International-student flag (Yes/No).,Dimension
+course_code,Course code from the source dataset.,Dimension
+course_name,Course/program name mapped from the UCI dataset codebook.,Dimension
+age_at_enrollment,Student age when enrolling.,Average
+age_group,"Enrollment age grouped as <20, 20-24, 25-29, 30-39, or 40+.",Dimension
+application_order,Application preference order from the source dataset.,Average
+admission_grade,Admission grade (source scale 0-200).,Average
+previous_qualification_grade,Previous qualification grade (source scale 0-200).,Average
+semester_1_credited_units,Credited curricular units in semester 1.,Sum
+semester_1_enrolled_units,Enrolled curricular units in semester 1.,Sum
+semester_1_evaluations,Evaluations in semester 1.,Sum
+semester_1_approved_units,Approved curricular units in semester 1.,Sum
+semester_1_grade,Average semester 1 grade (source scale 0-20).,Average
+semester_1_units_without_evaluations,Units without evaluation in semester 1.,Sum
+semester_2_credited_units,Credited curricular units in semester 2.,Sum
+semester_2_enrolled_units,Enrolled curricular units in semester 2.,Sum
+semester_2_evaluations,Evaluations in semester 2.,Sum
+semester_2_approved_units,Approved curricular units in semester 2.,Sum
+semester_2_grade,Average semester 2 grade (source scale 0-20).,Average
+semester_2_units_without_evaluations,Units without evaluation in semester 2.,Sum
+unemployment_rate,Unemployment rate in the source dataset.,Average
+inflation_rate,Inflation rate in the source dataset.,Average
+gdp,GDP indicator in the source dataset.,Average
+grade_change_sem2_minus_sem1,Semester 2 grade minus semester 1 grade.,Average
