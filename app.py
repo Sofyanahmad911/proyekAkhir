@@ -88,8 +88,8 @@ with tab_dashboard:
         "Curricular_units_2nd_sem_grade",
         "Curricular_units_2nd_sem_approved",
     ]
-    st.dataframe(reference[academic_columns].describe().T, use_container_width=True)
-
+    st.table(reference[academic_columns].describe().T)
+    
 with tab_predict:
     st.subheader("Masukkan Profil Mahasiswa")
 
