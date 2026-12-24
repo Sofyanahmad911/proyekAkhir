@@ -1,0 +1,5 @@
+{
+  "threshold": 0.26039749645183485,
+  "selection": "maximum F2 on 5-fold out-of-fold training probabilities",
+  "beta": 2
+}
