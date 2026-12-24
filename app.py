@@ -11,9 +11,27 @@ DATA_URL = "https://raw.githubusercontent.com/dicodingacademy/dicoding_dataset/m
 
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load(MODEL_PATH)
-    encoder = joblib.load(ENCODER_PATH)
-    return model, encoder
+    try:
+        model = joblib.load(MODEL_PATH)
+        encoder = joblib.load(ENCODER_PATH)
+        return model, encoder
+    except Exception:
+        # Fallback: latih ulang otomatis jika .pkl tidak cocok dengan versi Python/sklearn server
+        df = pd.read_csv(DATA_URL, sep=";")
+        X = df.drop(columns=["Status"])
+        y = df["Status"]
+        encoder = LabelEncoder()
+        y_encoded = encoder.fit_transform(y)
+        model = RandomForestClassifier(
+            n_estimators=100, random_state=42, class_weight="balanced"
+        )
+        model.fit(X, y_encoded)
+        return model, encoder
+
+
+model, encoder = load_artifacts()
+reference = load_reference_data()
+feature_names = list(model.feature_names_in_)
 
 
 @st.cache_data
