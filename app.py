@@ -2,7 +2,8 @@ import joblib
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import LabelEncoder
 
 MODEL_PATH = "model/model_rf.pkl"
 ENCODER_PATH = "model/label_encoder.pkl"
@@ -16,7 +17,6 @@ def load_artifacts():
         encoder = joblib.load(ENCODER_PATH)
         return model, encoder
     except Exception:
-        # Fallback: latih ulang otomatis jika .pkl tidak cocok dengan versi Python/sklearn server
         df = pd.read_csv(DATA_URL, sep=";")
         X = df.drop(columns=["Status"])
         y = df["Status"]
@@ -29,11 +29,6 @@ def load_artifacts():
         return model, encoder
 
 
-model, encoder = load_artifacts()
-reference = load_reference_data()
-feature_names = list(model.feature_names_in_)
-
-
 @st.cache_data
 def load_reference_data():
     return pd.read_csv(DATA_URL, sep=";")
@@ -42,6 +37,7 @@ def load_reference_data():
 model, encoder = load_artifacts()
 reference = load_reference_data()
 feature_names = list(model.feature_names_in_)
+
 
 st.set_page_config(
     page_title="Jaya Jaya Institut - Prediksi Status Mahasiswa",
